@@ -72,14 +72,26 @@ app.get("/tasks", (req,res) =>{
  *
  * Skriv din kod här nedanför: ** */
 
+
+
+
+
+// Vi berättar för servern app att den hela tiden ska lyssna efter ett POSTanrop. 
+//Den väntar hela tiden på att en användare ska skriva in en TASK 
+//const {title, dueDate } = req.body; - skickar med det användaren angivit som titel och datum
 app.post("/tasks", (req, res) => {
   const {title, dueDate } = req.body; 
 
+
+  //OM titeln inte finns! Avbryts hela funktionen direkt, skickar
+  // statuskod 422 och skriver ut ett felmeddelande. 
   if (!title) {
     return res.status(422). json({ error: `Titel (title) är obligatoriskt. `}); 
 
   }
 
+  //Om en titel finns med - en ny variabel "newTask" skapas som ett objekt
+  //Den nya uppgiften byggs ihoop och får ett eget ID med alla egenskaper användaren skrivit in
   const newTask = {
 
     id: nextId(), 
@@ -88,6 +100,8 @@ app.post("/tasks", (req, res) => {
     done: false 
   };
 
+  //Tasks.push lägger den nyskapade task längst bak i vår array som skapades i början av denna kod
+  //Sista raden skickar tillbaka en status på 201 - ny resurs har skapats
   tasks.push(newTask); 
   res.status(201). json(newTask); 
 
@@ -96,7 +110,14 @@ app.post("/tasks", (req, res) => {
 
 
 
-/* ** Uppgift 4:
+
+
+
+
+
+
+
+/* ** Uppgift 4: 
  * Skapa en GET-endpoint för att hämta *en* task.
  * Id för önskad task ska tas emot som en url-parameter.
  * Servern ska svara med den task som hittas, eller med en lämplig felkod om ingen task med det id:t finns.
@@ -115,6 +136,3 @@ app.get("/tasks/:id", (req, res) => {
     res.status(200).json(task);
     
   });
-
-
-
