@@ -53,6 +53,11 @@ app.listen(PORT, ()=> {
  * Svaret ska bestå av hela tasks-arrayen, dvs. *alla* tasks.
  *
  * Skriv din kod här nedanför: ** */
+//Skapar endpointen GET /tasks
+app.get("/tasks", (req,res) =>{
+    res.status(200).json(tasks);
+});
+
 
 /* ** Uppgift 3:
  * Skapa endpointen POST /tasks. Den ska simulera att en ny uppgift (task) skapas,
