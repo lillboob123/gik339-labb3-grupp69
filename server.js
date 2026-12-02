@@ -72,6 +72,30 @@ app.get("/tasks", (req,res) =>{
  *
  * Skriv din kod här nedanför: ** */
 
+app.post("/tasks", (req, res) => {
+  const {title, dueDate } = req.body; 
+
+  if (!title) {
+    return res.status(422). json({ error: `Titel (title) är obligatoriskt. `}); 
+
+  }
+
+  const newTask = {
+
+    id: nextId(), 
+    title: title, 
+    dueDate: dueDate || null,
+    done: false 
+  };
+
+  tasks.push(newTask); 
+  res.status(201). json(newTask); 
+
+  }); 
+  
+
+
+
 /* ** Uppgift 4:
  * Skapa en GET-endpoint för att hämta *en* task.
  * Id för önskad task ska tas emot som en url-parameter.
