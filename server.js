@@ -110,23 +110,17 @@ app.post("/tasks", (req, res) => {
 
 
 
-
-
-
-
-
-
-
 /* ** Uppgift 4: 
  * Skapa en GET-endpoint för att hämta *en* task.
  * Id för önskad task ska tas emot som en url-parameter.
  * Servern ska svara med den task som hittas, eller med en lämplig felkod om ingen task med det id:t finns.
  *
  * Skriv din kod här nedanför: ** */
+//skapar en GET-endpoint för att hämta en täsk med hjälp av id
 app.get("/tasks/:id", (req, res) => {
-
+    // kollar i listan efter tasken som användaren söker efter
     const task = tasks.find(task => task.id === req.params.id);
-
+    // Kontrollerar så att tasken finns
     if (!task) {
       return res.status(404).json({
         error: "Task hittades inte."
